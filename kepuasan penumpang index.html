@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator QR Poster</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 0 16px;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 12px 0;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 10px 16px;
+      margin: 4px;
+      cursor: pointer;
+    }
+    #qrcode {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+    }
+    #qrcode img {
+      max-width: 280px;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <h2>QR Code untuk Poster (HD)</h2>
+  <input id="text" type="text" placeholder="Tempel link tujuan poster di sini" />
+  <div>
+    <button type="button" onclick="makeCode()">Buat QR</button>
+    <button type="button" onclick="downloadQR()">Download PNG (HD)</button>
+  </div>
+  <div id="qrcode"></div>
+
+  <script>
+    const qrContainer = document.getElementById("qrcode");
+    const qr = new QRCode(qrContainer, {
+      width: 600,
+      height: 600,
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    function makeCode() {
+      const elText = document.getElementById("text");
+      const value = elText.value.trim();
+      if (!value) {
+        alert("Masukkan link terlebih dahulu.");
+        elText.focus();
+        return;
+      }
+      qr.makeCode(value);
+    }
+
+    function downloadQR() {
+      const canvas = qrContainer.querySelector("canvas");
+      const img = qrContainer.querySelector("img");
+      let dataUrl = "";
+
+      if (canvas) {
+        dataUrl = canvas.toDataURL("image/png");
+      } else if (img && img.src) {
+        dataUrl = img.src;
+      } else {
+        alert("Buat QR terlebih dahulu sebelum mengunduh.");
+        return;
+      }
+
+      const link = document.createElement("a");
+      link.download = "qrcode-poster-hd.png";
+      link.href = dataUrl;
+      link.click();
+    }
+  </script>
+</body>
+</html>
